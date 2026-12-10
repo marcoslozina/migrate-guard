@@ -4,7 +4,24 @@
 
 Behavioral parity testing for service migrations. Not a schema migration linter.
 
+[![CI](https://github.com/marcoslozina/migrate-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/marcoslozina/migrate-guard/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
+![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 **Status:** pre-alpha, built in public. Python 3.12+.
+
+### At a glance
+
+| | |
+|---|---|
+| **Compares** | Response (status, headers, JSON body) **and** database state, side by side |
+| **Targets** | HTTP services; SQLite and Postgres databases |
+| **Runs in** | CLI (`migrate-guard run`) or as a pytest plugin |
+| **Reports** | Terminal, JSON (versioned schema), JUnit XML |
+| **Safe by default** | Read-only DB probe, loopback-only targets, secrets redacted |
+
+**Use it when** you are rewriting a service (by hand or with AI) and need proof the behavior did not change. **Not for:** linting schema migrations (use squawk or similar).
 
 ```bash
 pip install migrate-guard                # or: uv add --dev migrate-guard
