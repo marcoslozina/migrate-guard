@@ -5,20 +5,20 @@
 Behavioral parity testing for service migrations. Not a schema migration linter.
 
 [![CI](https://github.com/marcoslozina/migrate-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/marcoslozina/migrate-guard/actions/workflows/ci.yml)
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
+[![PyPI](https://img.shields.io/pypi/v/migrate-guard?logo=pypi&logoColor=white)](https://pypi.org/project/migrate-guard/)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange.svg)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![PyPI](https://img.shields.io/pypi/v/migrate-guard?logo=pypi&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-supported-4169E1?logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite&logoColor=white)
-![pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)
-![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
-![mypy](https://img.shields.io/badge/types-mypy-2a6db2)
-![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status:** pre-alpha, built in public. Python 3.12+.
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+![Ruff](https://img.shields.io/badge/Ruff-D7FF64?logo=ruff&logoColor=black)
+![mypy](https://img.shields.io/badge/mypy-2a6db2)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+
+Pre-alpha, built in public.
 
 ### At a glance
 
@@ -32,9 +32,23 @@ Behavioral parity testing for service migrations. Not a schema migration linter.
 
 **Use it when** you are rewriting a service (by hand or with AI) and need proof the behavior did not change. **Not for:** linting schema migrations (use squawk or similar).
 
+## Quick start
+
 ```bash
 pip install migrate-guard                # or: uv add --dev migrate-guard
 pip install "migrate-guard[postgres]"    # to compare Postgres databases
+migrate-guard run --config migrate-guard.yaml
+```
+
+Start your config from [`examples/retail-pricing/migrate-guard.yaml`](examples/retail-pricing/migrate-guard.yaml):
+it points at the two services, the cases to replay and the tables to watch.
+
+To see it catch real bugs first, run the demo from a clone (needs [uv](https://docs.astral.sh/uv/)):
+
+```bash
+git clone https://github.com/marcoslozina/migrate-guard && cd migrate-guard
+uv sync --group demo
+examples/retail-pricing/run-demo.sh      # 6 cases: 1 match, 5 with differences
 ```
 
 ## The problem
@@ -198,6 +212,16 @@ The full specification is in [`docs/SPEC.md`](https://github.com/marcoslozina/mi
 - Sensitive headers and fields are redacted in every report: terminal, JSON, JUnit and pytest.
 - Report files are created readable only by you, since they can hold test data.
 - AI triage never runs unless you ask for it, and never turns a difference into a match.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.12+ (tested on 3.12 and 3.13) |
+| Databases | SQLAlchemy; PostgreSQL and SQLite |
+| CLI and tests | Typer CLI, pytest plugin |
+| Quality | ruff, mypy, pip-audit, GitHub Actions pinned by SHA |
+| Release | PyPI with Trusted Publishing |
 
 ## Development
 
